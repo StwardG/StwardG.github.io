@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231C8549'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3ESG%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Stward García · Desarrollador de software">
+<meta property="og:description" content="Sistemas web para préstamos, cobros y finanzas personales. Proyectos, habilidades y trayectoria.">
+<meta property="og:url" content="https://stwardg.github.io/">
+<meta property="og:image" content="https://stwardg.github.io/img/three-panel.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+</style>
+<title>Stward García</title>
+<meta name="description" content="Portafolio de Stward García, desarrollador de software en Santo Domingo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400..600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: hero con recibo a la derecha, casos de estudio alternados (captura + ficha), trayectoria en dos columnas. */
+:root {
+  --paper: #F4F7F3;
+  --surface: #FFFFFF;
+  --ink: #0E1712;
+  --muted: #56635B;
+  --line: #D8E0DA;
+  --accent: #1C8549;
+  --accent-ink: #0E5A2F;
+  --accent-soft: #E1F1E6;
+  --frame: #E8EDE9;
+
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Geist", "Segoe UI", system-ui, sans-serif;
+  --mono: "Geist Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  --step--1: 0.8125rem;
+  --step-0: 1rem;
+  --step-1: 1.1875rem;
+  --step-2: 1.5rem;
+  --step-3: clamp(1.75rem, 1.2rem + 2.2vw, 2.5rem);
+  --step-4: clamp(2.75rem, 1.4rem + 6.4vw, 5.75rem);
+
+  --radius: 10px;
+  --wrap: 1180px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0C120E;
+    --surface: #131B16;
+    --ink: #E6EEE8;
+    --muted: #98A79E;
+    --line: #25312A;
+    --accent: #43C07C;
+    --accent-ink: #7FDCA7;
+    --accent-soft: #163122;
+    --frame: #1B2520;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0C120E;
+  --surface: #131B16;
+  --ink: #E6EEE8;
+  --muted: #98A79E;
+  --line: #25312A;
+  --accent: #43C07C;
+  --accent-ink: #7FDCA7;
+  --accent-soft: #163122;
+  --frame: #1B2520;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 10;
+  background: var(--paper);
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.05; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+
+.wrap {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+@media (min-width: 720px) {
+  .wrap {
+    padding-left: max(32px, env(safe-area-inset-left, 0px));
+    padding-right: max(32px, env(safe-area-inset-right, 0px));
+  }
+}
+.label {
+  font-family: var(--mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Barra superior */
+.top {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 5;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.top .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 14px;
+}
+.marca {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: var(--step-1);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.marca span {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--surface);
+  font-size: 0.95rem;
+  letter-spacing: -0.02em;
+}
+.nav { display: flex; gap: 22px; font-size: 0.95rem; }
+.nav a { text-decoration: none; color: var(--muted); }
+.nav a:hover { color: var(--ink); }
+@media (max-width: 560px) { .nav a:not(:last-child) { display: none; } }
+
+/* Hero */
+.hero .wrap {
+  display: grid;
+  gap: 48px;
+  padding-block: 72px 88px;
+  align-items: center;
+}
+@media (min-width: 960px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr); gap: 64px; }
+}
+.hero-texto { display: grid; gap: 26px; min-width: 0; }
+.hero h1 {
+  font-size: var(--step-4);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  font-variation-settings: "opsz" 96;
+}
+.hero h1 em { font-style: normal; color: var(--accent); }
+.lede { font-size: var(--step-1); max-width: 34em; color: var(--muted); }
+.lede strong { color: var(--ink); font-weight: 600; }
+.acciones { display: flex; flex-wrap: wrap; gap: 12px; }
+.boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font: 600 0.95rem/1 var(--body);
+  text-decoration: none;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  cursor: pointer;
+}
+.boton.sec { background: transparent; color: var(--ink); border-color: var(--line); }
+.boton:hover { transform: translateY(-1px); }
+.boton.sec:hover { border-color: var(--ink); }
+
+/* Recibo */
+.recibo {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-bottom: none;
+  padding: 26px 26px 30px;
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 24px 48px -28px rgb(14 23 18 / 0.35);
+  transform: rotate(1.2deg);
+  animation: imprimir 0.9s cubic-bezier(.2, .8, .2, 1) both;
+  min-width: 0;
+}
+.recibo::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  bottom: -10px;
+  height: 10px;
+  background:
+    linear-gradient(-45deg, transparent 6px, var(--surface) 0) 0 0 / 14px 10px repeat-x,
+    linear-gradient(45deg, transparent 6px, var(--surface) 0) 0 0 / 14px 10px repeat-x;
+}
+@keyframes imprimir {
+  from { transform: rotate(1.2deg) translateY(-14px); clip-path: inset(0 0 55% 0); }
+  to { transform: rotate(1.2deg) translateY(0); clip-path: inset(0 0 -20px 0); }
+}
+.recibo-cab { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.recibo-cab b { font-weight: 500; letter-spacing: 0.12em; }
+.recibo-num { color: var(--accent); }
+.recibo-fecha { color: var(--muted); margin-top: 4px; }
+.recibo hr { border: none; border-top: 1px dashed var(--line); margin: 18px 0; }
+.recibo dl { margin: 0; display: grid; gap: 10px; }
+.recibo dl div { display: flex; align-items: baseline; gap: 8px; }
+.recibo dt { color: var(--muted); }
+.recibo dl div::after { content: ""; order: 1; flex: 1; border-bottom: 1px dotted var(--line); }
+.recibo dd { order: 2; margin: 0; font-weight: 500; }
+.recibo-total { display: flex; justify-content: space-between; gap: 12px; font-weight: 500; }
+.recibo-total span:last-child { text-align: right; }
+.recibo-pie { margin-top: 16px; color: var(--muted); font-size: 0.8rem; text-align: center; letter-spacing: 0.08em; }
+
+/* Secciones */
+.seccion { padding-block: 88px; border-top: 1px solid var(--line); }
+.seccion-cab { display: grid; gap: 12px; margin-bottom: 56px; max-width: 40em; }
+.seccion-cab h2 { font-size: var(--step-3); font-weight: 700; letter-spacing: -0.02em; }
+.seccion-cab p { color: var(--muted); }
+
+/* Casos */
+.casos { display: grid; gap: 112px; }
+.caso { display: grid; gap: 36px; align-items: start; }
+@media (min-width: 960px) {
+  .caso { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; }
+  .caso:nth-child(even) .caso-media { order: 2; }
+}
+.caso-media { display: grid; gap: 12px; min-width: 0; position: relative; }
+.navegador {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--frame);
+  box-shadow: 0 30px 60px -36px rgb(14 23 18 / 0.45);
+}
+.navegador-barra {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.navegador-barra i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+.navegador-barra span {
+  margin-left: 10px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.navegador button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: zoom-in;
+}
+.navegador img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.miniaturas { display: flex; gap: 10px; flex-wrap: wrap; }
+.miniaturas button {
+  flex: 0 0 auto;
+  width: 104px;
+  padding: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  background: var(--frame);
+  cursor: pointer;
+  opacity: 0.7;
+}
+.miniaturas button[aria-pressed="true"] { border-color: var(--accent); opacity: 1; }
+.miniaturas button:hover { opacity: 1; }
+.miniaturas img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.telefono {
+  position: absolute;
+  right: -12px;
+  bottom: 44px;
+  width: 23%;
+  min-width: 92px;
+  max-width: 100%;
+  border-radius: 18px;
+  border: 5px solid var(--ink);
+  overflow: hidden;
+  box-shadow: 0 24px 40px -20px rgb(14 23 18 / 0.6);
+  background: var(--ink);
+}
+.telefono img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 18; object-fit: cover; object-position: top; }
+@media (max-width: 600px) { .telefono { right: 8px; } }
+.nota-captura { font-size: var(--step--1); color: var(--muted); }
+
+.caso-texto { display: grid; gap: 22px; min-width: 0; }
+.caso-texto h3 { font-size: var(--step-3); font-weight: 700; letter-spacing: -0.02em; }
+.caso-desc { color: var(--muted); }
+.estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font: 500 var(--step--1)/1.4 var(--mono);
+  color: var(--muted);
+  width: fit-content;
+}
+.estado::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+.estado.vivo { color: var(--accent-ink); background: var(--accent-soft); border-color: transparent; }
+.estado.vivo::before { background: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+.bloque { display: grid; gap: 10px; }
+.bloque ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.bloque li { position: relative; padding-left: 20px; }
+.bloque li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.68em;
+  width: 8px;
+  height: 2px;
+  background: var(--accent);
+}
+.bloque li b { font-weight: 600; }
+.decision {
+  border-left: 2px solid var(--line);
+  padding-left: 16px;
+  display: grid;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.decision b { color: var(--ink); font-weight: 600; }
+code {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  background: var(--frame);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.chips li {
+  font: 500 0.8rem/1 var(--mono);
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: var(--frame);
+}
+.enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--accent-ink);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  width: fit-content;
+}
+
+/* Habilidades */
+.habilidades { display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.habilidad { display: grid; gap: 14px; align-content: start; padding-top: 18px; border-top: 2px solid var(--ink); }
+.habilidad h3 { font-size: var(--step-1); font-weight: 700; }
+.habilidad ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; color: var(--muted); }
+
+/* Trayectoria */
+.trayectoria { display: grid; gap: 56px; }
+@media (min-width: 860px) { .trayectoria { grid-template-columns: 1fr 1fr; } }
+.linea h3 { font-size: var(--step-2); font-weight: 700; margin-bottom: 24px; }
+.linea ol { margin: 0; padding: 0; list-style: none; display: grid; }
+.linea li {
+  display: grid;
+  grid-template-columns: 9.5em minmax(0, 1fr);
+  gap: 16px;
+  padding-block: 16px;
+  border-top: 1px solid var(--line);
+}
+.linea li:last-child { border-bottom: 1px solid var(--line); }
+.linea time { font: 0.85rem/1.6 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.linea strong { display: block; font-weight: 600; }
+.linea span { color: var(--muted); font-size: 0.95rem; }
+.linea .actual time { color: var(--accent-ink); }
+@media (max-width: 480px) { .linea li { grid-template-columns: 1fr; gap: 2px; } }
+
+/* Contacto */
+.contacto .wrap { display: grid; gap: 28px; padding-block: 96px; }
+.contacto h2 { font-size: var(--step-4); font-weight: 800; letter-spacing: -0.035em; max-width: 12em; }
+.correo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.correo output {
+  font: 500 clamp(1rem, 0.8rem + 1.2vw, 1.5rem)/1.3 var(--mono);
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+.pie { border-top: 1px solid var(--line); }
+.pie .wrap { padding-block: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: var(--step--1); }
+
+/* Visor */
+dialog {
+  border: none;
+  padding: 0;
+  background: transparent;
+  max-width: min(1440px, 94vw);
+  max-height: 92vh;
+}
+dialog::backdrop { background: rgb(8 12 10 / 0.82); }
+dialog img { display: block; max-width: 100%; max-height: 86vh; border-radius: 8px; }
+dialog form { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+dialog button {
+  font: 600 0.9rem/1 var(--body);
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: none;
+  background: #FFFFFF;
+  color: #0E1712;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .recibo { animation: none; }
+  .boton:hover { transform: none; }
+}
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="marca" href="#inicio"><span>SG</span>Stward García</a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#proyectos">Proyectos</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#trayectoria">Trayectoria</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-texto">
+        <p class="label">Santo Domingo, República Dominicana</p>
+        <h1>Stward García<br><em>construye software</em> que mueve dinero.</h1>
+        <p class="lede">Desarrollo sistemas web completos para <strong>préstamos, cobros de mensualidades y finanzas personales</strong>: base de datos, lógica de negocio, pantallas y pruebas. Analista de Desarrollo de Sistemas en Servicios Digitales Popular y estudiante de Ingeniería de Software en UNICARIBE.</p>
+        <div class="acciones">
+          <a class="boton" href="#proyectos">Ver proyectos</a>
+          <a class="boton sec" href="#contacto">Contactar</a>
+        </div>
+      </div>
+
+      <aside class="recibo" aria-label="Resumen del portafolio">
+        <div class="recibo-cab">
+          <b>RECIBO</b>
+          <span class="recibo-num">REC-000003</span>
+        </div>
+        <p class="recibo-fecha">Portafolio · Diciembre 2026</p>
+        <hr>
+        <dl>
+          <div><dt>Sistemas construidos</dt><dd>3</dd></div>
+          <div><dt>Pruebas automatizadas</dt><dd>104</dd></div>
+          <div><dt>Sitio en producción</dt><dd>1</dd></div>
+          <div><dt>En tecnología desde</dt><dd>2017</dd></div>
+        </dl>
+        <hr>
+        <div class="recibo-total">
+          <span>TOTAL</span>
+          <span>Python · JavaScript · SQL</span>
+        </div>
+        <p class="recibo-pie">*** GRACIAS POR SU VISITA ***</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="seccion" id="proyectos">
+    <div class="wrap">
+      <div class="seccion-cab">
+        <p class="label">Proyectos</p>
+        <h2>Tres sistemas, de la idea al uso real</h2>
+        <p>Cada uno resuelve un problema concreto de un negocio o de una persona. Todos los diseñé y programé de punta a punta.</p>
+      </div>
+
+      <div class="casos">
+        <!-- Three Inversiones -->
+        <article class="caso" data-galeria>
+          <div class="caso-media">
+            <div class="navegador">
+              <div class="navegador-barra"><i></i><i></i><i></i><span data-url>three-inversiones · panel</span></div>
+              <button type="button" data-ampliar aria-label="Ampliar captura">
+                <img data-principal src="img/three-panel.jpg" width="1440" height="900" alt="Panel de inicio de Three Inversiones con capital por cobrar, cobros por mes y solicitudes nuevas">
+              </button>
+            </div>
+            <div class="miniaturas" role="group" aria-label="Capturas de Three Inversiones">
+              <button type="button" aria-pressed="true" data-src="img/three-panel.jpg" data-url="three-inversiones · panel" data-alt="Panel de inicio de Three Inversiones con capital por cobrar, cobros por mes y solicitudes nuevas"><img src="img/three-panel.jpg" alt="" width="1440" height="900" loading="lazy"></button>
+              <button type="button" aria-pressed="false" data-src="img/three-prestamo.jpg" data-url="three-inversiones · préstamo PR-00031" data-alt="Ficha de un préstamo con pagos recibidos desglosados en mora, interés y capital"><img src="img/three-prestamo.jpg" alt="" width="1440" height="900" loading="lazy"></button>
+              <button type="button" aria-pressed="false" data-src="img/three-publico.jpg" data-url="three-inversiones · solicitud" data-alt="Página pública con simulador de cuota y botón para solicitar un préstamo"><img src="img/three-publico.jpg" alt="" width="1440" height="900" loading="lazy"></button>
+            </div>
+            <p class="nota-captura">Capturas del prototipo con datos de ejemplo.</p>
+          </div>
+
+          <div class="caso-texto">
+            <p class="label">Fintech · Gestión de préstamos</p>
+            <h3>Three Inversiones</h3>
+            <span class="estado">Listo para desplegar en Render + Neon</span>
+            <p class="caso-desc">Sistema para una entidad que presta dinero. La persona pide el préstamo en línea; el equipo lo evalúa, lo desembolsa, cobra las cuotas, da seguimiento a la mora y saca reportes, todo con roles y bitácora de auditoría.</p>
+
+            <div class="bloque">
+              <p class="label">Lo que hace</p>
+              <ul>
+                <li><b>Solicitud en 4 pasos</b> con simulador de cuota y consentimiento de datos.</li>
+                <li><b>Préstamos completos:</b> desembolso, plan de cuotas, recibos <code>REC-000001</code>, saldo anticipado, refinanciamiento, castigo y tasa variable.</li>
+                <li><b>Cobranza por tramos</b> de atraso, promesas de pago y recordatorios por correo o SMS.</li>
+                <li><b>Cuatro roles internos</b> (administrador, oficial, cajero y auditor) con límite de aprobación por oficial.</li>
+                <li><b>Reportes</b> de cartera, intereses, flujo proyectado y efectivo según la Ley 155-17.</li>
+              </ul>
+            </div>
+
+            <div class="decision">
+              <p><b>Motor financiero con <code>Decimal</code>.</b> Calendario, amortización y mora viven en un módulo puro, sin base de datos, para que cada centavo se pueda probar por separado.</p>
+              <p><b>Cada pago sigue un orden fijo:</b> cuotas vencidas de la más antigua a la más nueva, y dentro de cada una mora, luego interés, luego capital. Solo se puede anular el último pago, y se revierte lo que cambió.</p>
+            </div>
+
+            <ul class="chips" aria-label="Tecnologías">
+              <li>Python</li><li>Flask</li><li>SQLAlchemy</li><li>PostgreSQL</li><li>Jinja</li><li>Playwright</li><li>pytest · 79 pruebas</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Suero's Taekwondo -->
+        <article class="caso" data-galeria>
+          <div class="caso-media">
+            <div class="navegador">
+              <div class="navegador-barra"><i></i><i></i><i></i><span data-url>suero-taekwondo.netlify.app</span></div>
+              <button type="button" data-ampliar aria-label="Ampliar captura">
+                <img data-principal src="img/tkd-sitio.jpg" width="1440" height="900" alt="Página principal de Suero's Taekwondo Legacy con el equipo y botones para reservar una clase">
+              </button>
+            </div>
+            <div class="telefono" aria-hidden="true"><img src="img/tkd-movil.jpg" alt="" width="780" height="1688" loading="lazy"></div>
+            <div class="miniaturas" role="group" aria-label="Capturas de Suero's Taekwondo">
+              <button type="button" aria-pressed="true" data-src="img/tkd-sitio.jpg" data-url="suero-taekwondo.netlify.app" data-alt="Página principal de Suero's Taekwondo Legacy con el equipo y botones para reservar una clase"><img src="img/tkd-sitio.jpg" alt="" width="1440" height="900" loading="lazy"></button>
+              <button type="button" aria-pressed="false" data-src="img/tkd-admin.jpg" data-url="suero-taekwondo.netlify.app/admin" data-alt="Panel de administración con solicitudes por contactar y cobros por hacer"><img src="img/tkd-admin.jpg" alt="" width="1440" height="900" loading="lazy"></button>
+            </div>
+            <p class="nota-captura">El panel se muestra en modo demostración, con datos de ejemplo.</p>
+          </div>
+
+          <div class="caso-texto">
+            <p class="label">Academia deportiva · Sitio + panel</p>
+            <h3>Suero's Taekwondo Legacy</h3>
+            <span class="estado vivo">En producción</span>
+            <p class="caso-desc">Página pública para una academia de taekwondo y un panel donde los dueños manejan inscripciones, alumnos, mensualidades, fotos y textos sin tocar código.</p>
+
+            <div class="bloque">
+              <p class="label">Lo que hace</p>
+              <ul>
+                <li><b>Inscripción en línea</b> que llega al panel y abre WhatsApp para dar seguimiento.</li>
+                <li><b>Cobro por aniversario:</b> cada alumno paga el mismo día del mes en que entró. El panel marca vencido, vence hoy o vence en N días, y revisa hasta 12 meses atrás.</li>
+                <li><b>Exportación a Excel</b> por mes, año o rango, con detalle, resumen por método y pendientes.</li>
+                <li><b>Galería por secciones</b> con recorte de cada foto, portada y visor a pantalla completa.</li>
+              </ul>
+            </div>
+
+            <div class="decision">
+              <p><b>Sin paso de compilación.</b> HTML, CSS y JavaScript puros, con fuentes alojadas en el propio sitio y fotos en 800 y 1600 px (JPG + WebP).</p>
+              <p><b>Fotos listas desde el celular.</b> El panel achica cada imagen en el navegador antes de subirla a Supabase Storage. Los permisos se controlan con una tabla de administradores y reglas a nivel de fila.</p>
+            </div>
+
+            <ul class="chips" aria-label="Tecnologías">
+              <li>JavaScript</li><li>HTML</li><li>CSS</li><li>Supabase</li><li>PostgreSQL</li><li>Netlify</li>
+            </ul>
+            <a class="enlace" href="https://suero-taekwondo.netlify.app" target="_blank" rel="noopener">Ver el sitio en vivo ↗</a>
+          </div>
+        </article>
+
+        <!-- FinanceHub -->
+        <article class="caso" data-galeria>
+          <div class="caso-media">
+            <div class="navegador">
+              <div class="navegador-barra"><i></i><i></i><i></i><span data-url>financehub · insights</span></div>
+              <button type="button" data-ampliar aria-label="Ampliar captura">
+                <img data-principal src="img/fh-panel.jpg" width="1440" height="900" alt="Pantalla de recomendaciones de FinanceHub con radar de cortes de tarjetas y tendencia de gastos variables">
+              </button>
+            </div>
+            <p class="nota-captura">Captura con los datos de ejemplo del proyecto.</p>
+          </div>
+
+          <div class="caso-texto">
+            <p class="label">Finanzas personales · Web + móvil</p>
+            <h3>FinanceHub</h3>
+            <span class="estado">Uso personal</span>
+            <p class="caso-desc">Control financiero personal: ingresos, gastos, tarjetas y deudas, con indicadores y un motor que dice qué conviene ajustar. Tiene una API REST, un frontend web y una app móvil.</p>
+
+            <div class="bloque">
+              <p class="label">Lo que hace</p>
+              <ul>
+                <li><b>Importa estados de cuenta</b> en PDF de Banco Popular, sin duplicar movimientos si se sube el mismo archivo dos veces.</li>
+                <li><b>Radar de cortes:</b> ordena las tarjetas por urgencia según utilización y días para el corte.</li>
+                <li><b>Ocho reglas de recomendación,</b> como método avalancha para deudas, ahorro bajo o carga de deuda sobre el 36% del ingreso.</li>
+                <li><b>App móvil</b> con React Native y Expo sobre la misma API.</li>
+              </ul>
+            </div>
+
+            <div class="decision">
+              <p><b>El PDF se lee por posición.</b> El parser reconstruye la tabla con las coordenadas (x, y) de cada texto, porque al leerlo plano las columnas se pegan y la cuenta destino se funde con el monto.</p>
+              <p><b>Cero dependencias nativas.</b> Usa <code>node:sqlite</code>, que viene con Node, en vez de un módulo que en Windows exige compiladores de C++.</p>
+            </div>
+
+            <ul class="chips" aria-label="Tecnologías">
+              <li>Node.js</li><li>Express</li><li>SQLite</li><li>Zod</li><li>Tailwind</li><li>React Native</li><li>Expo</li><li>node:test · 25 pruebas</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="habilidades">
+    <div class="wrap">
+      <div class="seccion-cab">
+        <p class="label">Habilidades</p>
+        <h2>Con qué trabajo</h2>
+      </div>
+      <div class="habilidades">
+        <div class="habilidad">
+          <h3>Backend</h3>
+          <ul><li>Python · Flask</li><li>Node.js · Express</li><li>APIs REST</li><li>Roles, permisos y auditoría</li></ul>
+        </div>
+        <div class="habilidad">
+          <h3>Datos</h3>
+          <ul><li>SQL · PostgreSQL · SQLite</li><li>Power BI · DAX</li><li>Python: pandas, matplotlib, seaborn</li><li>Excel</li></ul>
+        </div>
+        <div class="habilidad">
+          <h3>Frontend y móvil</h3>
+          <ul><li>HTML, CSS y JavaScript</li><li>Tailwind · Jinja</li><li>React Native · Expo</li></ul>
+        </div>
+        <div class="habilidad">
+          <h3>Calidad y despliegue</h3>
+          <ul><li>pytest · node:test</li><li>Playwright</li><li>Supabase · Neon</li><li>Render · Netlify</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="trayectoria">
+    <div class="wrap">
+      <div class="seccion-cab">
+        <p class="label">Trayectoria</p>
+        <h2>Experiencia y formación</h2>
+      </div>
+      <div class="trayectoria">
+        <div class="linea">
+          <h3>Experiencia</h3>
+          <ol reversed>
+            <li class="actual"><time>Ago 2026 – hoy</time><div><strong>Analista I · Desarrollo de Sistemas</strong><span>Servicios Digitales Popular</span></div></li>
+            <li><time>Feb 2024 – Jul 2026</time><div><strong>Analista I · Contracargos Mastercard y Visa</strong><span>Servicios Digitales Popular</span></div></li>
+            <li><time>Jul 2023 – Feb 2024</time><div><strong>Soporte y servicios</strong><span>Servicios Digitales Popular</span></div></li>
+            <li><time>Jul – Ago 2022</time><div><strong>Pasante</strong><span>Grupo Bona S.A.</span></div></li>
+          </ol>
+        </div>
+        <div class="linea">
+          <h3>Formación</h3>
+          <ol reversed>
+            <li class="actual"><time>Feb 2025 – hoy</time><div><strong>Ingeniería de Software</strong><span>Universidad del Caribe (UNICARIBE)</span></div></li>
+            <li><time>Ene – Abr 2025</time><div><strong>Diplomado en Big Data y Análisis de Datos</strong><span>Universidad Dominico-Americana (UNICDA)</span></div></li>
+            <li><time>Sep 2021 – Jul 2024</time><div><strong>Técnico Superior</strong><span>Instituto Tecnológico de Las Américas (ITLA)</span></div></li>
+            <li><time>Ago 2017 – Jun 2021</time><div><strong>Bachiller Técnico en Informática</strong><span>Instituto Politécnico Pilar Constanzo</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion contacto" id="contacto">
+    <div class="wrap">
+      <p class="label">Contacto</p>
+      <h2>¿Tienes un sistema en mente? Hablemos.</h2>
+      <div class="correo">
+        <output id="correo">stwardgarcia15@gmail.com</output>
+        <button class="boton" type="button" id="copiar">Copiar correo</button>
+      </div>
+      <a class="enlace" href="https://github.com/StwardG" target="_blank" rel="noopener">github.com/StwardG ↗</a>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="wrap">
+    <span>© 2026 Stward García</span>
+    <span>Santo Domingo, República Dominicana</span>
+  </div>
+</footer>
+
+<dialog id="visor" aria-label="Captura ampliada">
+  <form method="dialog"><button type="submit">Cerrar</button></form>
+  <img id="visor-img" alt="">
+</dialog>
+
+<script>
+  document.querySelectorAll('[data-galeria]').forEach(function (caso) {
+    var principal = caso.querySelector('[data-principal]');
+    var url = caso.querySelector('[data-url]');
+    caso.querySelectorAll('.miniaturas button').forEach(function (boton, _, todos) {
+      boton.addEventListener('click', function () {
+        principal.src = boton.dataset.src;
+        principal.alt = boton.dataset.alt;
+        url.textContent = boton.dataset.url;
+        todos.forEach(function (b) { b.setAttribute('aria-pressed', b === boton ? 'true' : 'false'); });
+      });
+    });
+  });
+
+  var visor = document.getElementById('visor');
+  var visorImg = document.getElementById('visor-img');
+  document.querySelectorAll('[data-ampliar]').forEach(function (boton) {
+    boton.addEventListener('click', function () {
+      var img = boton.querySelector('img');
+      visorImg.src = img.src;
+      visorImg.alt = img.alt;
+      visor.showModal();
+    });
+  });
+  visor.addEventListener('click', function (e) { if (e.target === visor) visor.close(); });
+
+  var copiar = document.getElementById('copiar');
+  copiar.addEventListener('click', function () {
+    var texto = document.getElementById('correo').textContent;
+    function seleccionar() {
+      var rango = document.createRange();
+      rango.selectNodeContents(document.getElementById('correo'));
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(rango);
+      copiar.textContent = 'Seleccionado: pulsa Ctrl+C';
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(texto).then(function () {
+        copiar.textContent = 'Correo copiado';
+        setTimeout(function () { copiar.textContent = 'Copiar correo'; }, 2200);
+      }, seleccionar);
+    } else {
+      seleccionar();
+    }
+  });
+</script>
+
+</body>
+</html>
